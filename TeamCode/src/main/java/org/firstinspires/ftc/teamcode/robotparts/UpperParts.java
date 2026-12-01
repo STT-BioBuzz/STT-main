@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 
 public class UpperParts {
 
@@ -27,6 +28,10 @@ public class UpperParts {
         shooterLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         shooterRight.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
+
+
+
+
     }
 
     public void Intake(boolean IntakeOn){
@@ -47,6 +52,10 @@ public class UpperParts {
         shooterLeft.setPower(100);
         shooterRight.setPower(-100);
 
+    }
+
+    public double Current(){
+        return transfer.getCurrent(CurrentUnit.MILLIAMPS);
     }
 
 
