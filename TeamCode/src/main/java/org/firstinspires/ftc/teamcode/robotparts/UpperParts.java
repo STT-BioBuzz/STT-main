@@ -42,10 +42,10 @@ public class UpperParts {
             transfer.setPower(100);
         }
     }
-    public void Shooter(double ShooterPower){
+    public void Shooter(boolean ShooterOn){
 
-        shooterLeft.setPower(ShooterPower);
-        shooterRight.setPower(-ShooterPower);
+        shooterLeft.setPower(100);
+        shooterRight.setPower(-100);
 
     }
 

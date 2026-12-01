@@ -17,17 +17,22 @@ public class HOTDAMN extends LinearOpMode {
         MecanumDrivetrain.init(hardwareMap);
 
         waitForStart();
-
+        
         while (opModeIsActive()) {
 
             double y = gamepad1.left_stick_y;
             double x = gamepad1.left_stick_x;
             double r = gamepad1.right_stick_x;
 
-            if
+            boolean intake = true;
+            double shooterpower = gamepad1.right_trigger;
+
+            if (shooterpower > 1){
+                boolean shooter = true;
+            }
 
 
-
+            UpperParts.Intake(shooter);
             MecanumDrivetrain.drive(y,x,r,1);
             telemetry.update();
 
