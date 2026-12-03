@@ -26,11 +26,14 @@ public class HOTDAMN extends LinearOpMode {
             boolean shooter = false;
             boolean intake = true;
             boolean transfer = false;
+            double totalballs = 0;
 
             double y = gamepad1.left_stick_y;
             double x = gamepad1.left_stick_x;
             double r = gamepad1.right_stick_x;
             double shooterpower = gamepad1.right_trigger;
+
+            double runtimereset = runtime;
 
             double transfercurrent = UpperParts.TransferCurrent();
             double Tsum =+ transfercurrent;
@@ -45,16 +48,26 @@ public class HOTDAMN extends LinearOpMode {
             double Sdeltacurrent = Math.abs(Saverage - shootercurrent);
 
             if (Tdeltacurrent > 100) {
+                totalballs =+ 1;
                 double Tcurrentruntime = runtime;
                 transfer = true;
-                if (runtime - Tcurrentruntime > 1000){
+                if (runtime - Tcurrentruntime > 500){
                     transfer = false;
                 }
-
             }
 
             if (Sdeltacurrent > 100) {
+                totalballs =- 1;
+            }
 
+            if (Math.abs(runtimereset - runtime) > 30000) {
+                Tsum = 0;
+                Ssum = 0;
+                Tcount = 0;
+                Scount = 0;
+                Taverage = 0;
+                Saverage = 0;
+                runtimereset = runtime;
 
             }
 
@@ -73,8 +86,8 @@ public class HOTDAMN extends LinearOpMode {
             UpperParts.Transfer(transfer);
             MecanumDrivetrain.drive(y,x,r,1);
             telemetry.addData("runtime", runtime);
-            telemetry.addData("current", current);
-            telemetry.addData("")
+            telemetry.addData("intake current", current);
+            telemetry.addData("balls", totalballs);
             telemetry.update();
 
         }
