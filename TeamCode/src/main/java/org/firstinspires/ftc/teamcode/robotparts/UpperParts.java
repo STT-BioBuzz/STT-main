@@ -54,8 +54,8 @@ public class UpperParts {
 
     }
 
-    public double TransferCurrent(){
-        return transfer.getCurrent(CurrentUnit.MILLIAMPS);
+    public double IntakeCurrent(){
+        return intake.getCurrent(CurrentUnit.MILLIAMPS);
     }
 
     public double ShooterCurrent(){

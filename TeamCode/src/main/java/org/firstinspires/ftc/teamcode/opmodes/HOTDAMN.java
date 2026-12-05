@@ -35,11 +35,11 @@ public class HOTDAMN extends LinearOpMode {
 
             double runtimereset = runtime;
 
-            double transfercurrent = UpperParts.TransferCurrent();
-            double Tsum =+ transfercurrent;
-            double Tcount =+ 1;
-            double Taverage = Tsum / Tcount;
-            double Tdeltacurrent = Math.abs(Taverage - transfercurrent);
+            double intakecurrent = UpperParts.IntakeCurrent();
+            double Isum =+ intakecurrent;
+            double Icount =+ 1;
+            double Iaverage = Isum / Icount;
+            double Ideltacurrent = Math.abs(Iaverage - intakecurrent);
 
             double shootercurrent = UpperParts.ShooterCurrent();
             double Ssum =+ shootercurrent;
@@ -47,7 +47,7 @@ public class HOTDAMN extends LinearOpMode {
             double Saverage = Ssum / Scount;
             double Sdeltacurrent = Math.abs(Saverage - shootercurrent);
 
-            if (Tdeltacurrent > 100) {
+            if (Ideltacurrent > 100) {
                 totalballs =+ 1;
                 double Tcurrentruntime = runtime;
                 transfer = true;
@@ -61,11 +61,11 @@ public class HOTDAMN extends LinearOpMode {
             }
 
             if (Math.abs(runtimereset - runtime) > 30000) {
-                Tsum = 0;
+                Isum = 0;
                 Ssum = 0;
-                Tcount = 0;
+                Icount = 0;
                 Scount = 0;
-                Taverage = 0;
+                Iaverage = 0;
                 Saverage = 0;
                 runtimereset = runtime;
 
@@ -86,7 +86,12 @@ public class HOTDAMN extends LinearOpMode {
             UpperParts.Transfer(transfer);
             MecanumDrivetrain.drive(y,x,r,1);
             telemetry.addData("runtime", runtime);
-            telemetry.addData("intake current", current);
+            telemetry.addData("Intake current", intakecurrent);
+            telemetry.addData("I-current average", Iaverage);
+            telemetry.addData("delta I-current", Ideltacurrent);
+            telemetry.addData("Shooter current", shootercurrent);
+            telemetry.addData("S-current average", Saverage);
+            telemetry.addData("delta S-current", Sdeltacurrent);
             telemetry.addData("balls", totalballs);
             telemetry.update();
 
