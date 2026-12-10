@@ -26,21 +26,23 @@ public class MecanumDrivetrain {
         bl.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         br.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
+        fl.setDirection(DcMotorSimple.Direction.FORWARD);
+        fr.setDirection(DcMotorSimple.Direction.REVERSE);
+        bl.setDirection(DcMotorSimple.Direction.REVERSE);
+        br.setDirection(DcMotorSimple.Direction.REVERSE);
     }
 
     public void drive(double y, double x, double r, double power){
 
         double flp = (y - x - r) * power;
-        double frp = (-y - x - r) * power;
-        double blp = (-y - x + r) * power;
-        double brp = (-y + x - r) * power;
+        double frp = (y + x + r) * power;
+        double blp = (y + x - r) * power;
+        double brp = (y - x + r) * power;
 
         fl.setPower(flp);
         fr.setPower(frp);
         bl.setPower(blp);
         br.setPower(brp);
-
-
     }
 
 
