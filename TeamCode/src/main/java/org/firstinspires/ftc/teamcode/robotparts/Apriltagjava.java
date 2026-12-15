@@ -53,6 +53,10 @@ public class Apriltagjava {
         return detectedTags;
     }
 
+    public void displayDetectionTelemetry(AprilTagDetection detectedId) {
+        if (detectedId == null) {return;}
+    }
+
     public AprilTagDetection getTagBySpecificId(int id) {
         for (AprilTagDetection detection : detectedTags) {
             if (detection.id == id){
