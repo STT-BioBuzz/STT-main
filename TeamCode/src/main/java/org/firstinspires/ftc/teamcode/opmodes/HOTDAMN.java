@@ -48,7 +48,7 @@ public class HOTDAMN extends LinearOpMode {
             double Sdeltacurrent = Math.abs(Saverage - shootercurrent);
 
             if (Ideltacurrent > 100) {
-                totalballs =+ 1;
+                totalballs =+ 0.5;
                 double Tcurrentruntime = runtime;
                 transfer = true;
                 if (runtime - Tcurrentruntime > 500){

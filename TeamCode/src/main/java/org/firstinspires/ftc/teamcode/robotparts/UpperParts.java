@@ -37,22 +37,27 @@ public class UpperParts {
     public void Intake(boolean IntakeOn){
 
          if (IntakeOn) {
-             intake.setPower(100);
+             intake.setPower(1);
          }
     }
 
     public void Transfer(boolean TransferOn){
 
         if (TransferOn) {
-            transfer.setPower(100);
+            transfer.setPower(1);
         }
     }
     public void Shooter(boolean ShooterOn){
-
-        shooterLeft.setPower(100);
-        shooterRight.setPower(-100);
-
+        shooterLeft.setPower(1);
+        shooterRight.setPower(-1);
     }
+    public void Shooter1(boolean ShooterOn){
+        shooterRight.setPower(-1);
+    }
+    public void Shooter2(boolean ShooterOn){
+        shooterLeft.setPower(1);
+    }
+
 
     public double IntakeCurrent(){
         return intake.getCurrent(CurrentUnit.MILLIAMPS);
