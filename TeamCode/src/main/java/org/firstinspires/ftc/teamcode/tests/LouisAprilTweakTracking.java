@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.tutorial;
+package org.firstinspires.ftc.teamcode.tests;
 
 //Dit werkt niet natuurlijk
 
@@ -10,7 +10,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 //Is dat voor de import van de werkende DcMotorEx hieronder?
 
-public class ApriltagTurretTracking {
+public class LouisAprilTweakTracking {
     //De naam van mijn class veranderd niet
 
     private  DcMotorEX ShooterRight;

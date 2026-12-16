@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.robotparts;
+package org.firstinspires.ftc.teamcode.tests;
 
 import android.util.Size;
 
@@ -15,7 +15,7 @@ import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Apriltagjava {
+public class AndereAprilTweakvanLouisMathiesTellierOnzePrachtigeFranseGoatDieLowkTweaktMaarSlowEnSteadyWinsTheRaceDusHetKomtGoed {
 
     private AprilTagProcessor aprilTagProcessor;
     private VisionPortal visionPortal;
