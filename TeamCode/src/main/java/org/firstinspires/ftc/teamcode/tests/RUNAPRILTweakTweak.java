@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.robotparts;
+package org.firstinspires.ftc.teamcode.tests;
 //Moet dit niet de package zijn van opmode??
 
 //Have to import shit
@@ -6,8 +6,9 @@ package org.firstinspires.ftc.teamcode.robotparts;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
+
 //We need ours imported
-public class RUNAPRIL extends OpMode {
+public class RUNAPRILTweakTweak extends OpMode {
     Apriltagjava apriltagjava = new Apriltagjava();
 
     @Override
