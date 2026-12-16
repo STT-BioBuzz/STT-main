@@ -16,6 +16,7 @@ public class HOTDAMN extends LinearOpMode {
     public void runOpMode() {
 
         MecanumDrivetrain.init(hardwareMap);
+        UpperParts.init(hardwareMap);
 
         waitForStart();
         
@@ -71,7 +72,7 @@ public class HOTDAMN extends LinearOpMode {
 
             }
 
-            if (shooterpower > 1){
+            if (shooterpower > 0.1){
                 shooter = true;
             }
 

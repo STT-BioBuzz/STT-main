@@ -43,9 +43,18 @@ public class Shooteronly {
         }
     }
 
+    public double ShooterCurrentLeft(){
+        double Lcurrent =shooterLeft.getCurrent(CurrentUnit.MILLIAMPS);
+        return Lcurrent;
+    }
+
+    public double ShooterCurrentRight(){
+        double Rcurrent =shooterRight.getCurrent(CurrentUnit.MILLIAMPS);
+        return Rcurrent;
+    }
 
 
-    public double ShooterCurrent(){
+    public double ShooterCurrentAvg(){
         double Lcurrent =shooterLeft.getCurrent(CurrentUnit.MILLIAMPS);
         double Rcurrent =shooterRight.getCurrent(CurrentUnit.MILLIAMPS);
         double shootercurrent = (Lcurrent + Rcurrent / 2);

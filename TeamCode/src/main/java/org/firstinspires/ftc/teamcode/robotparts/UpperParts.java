@@ -25,12 +25,6 @@ public class UpperParts {
 
         intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         transfer.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        shooterLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        shooterRight.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-
-
-
-
 
     }
 
@@ -48,8 +42,8 @@ public class UpperParts {
         }
     }
     public void Shooter(boolean ShooterOn){
-        shooterLeft.setPower(1);
-        shooterRight.setPower(-1);
+        shooterLeft.setPower(-1);
+        shooterRight.setPower(1);
     }
     public void Shooter1(boolean ShooterOn){
         shooterRight.setPower(-1);

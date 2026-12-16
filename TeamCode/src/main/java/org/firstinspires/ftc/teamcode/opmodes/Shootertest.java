@@ -35,8 +35,9 @@ public class Shootertest extends LinearOpMode {
 
             double runtimereset = runtime;
 
-
-            double shootercurrent = Shooteronly.ShooterCurrent();
+            double Lshootercurrent = Shooteronly.ShooterCurrentLeft();
+            double Rshootercurrent = Shooteronly.ShooterCurrentRight();
+            double shootercurrent = Shooteronly.ShooterCurrentAvg();
             double Ssum =+ shootercurrent;
             double Scount =+ 1;
             double Saverage = Ssum / Scount;
@@ -62,6 +63,10 @@ public class Shootertest extends LinearOpMode {
                 shooteron2 = true;
             }
 
+            if (shooter3) {
+                shooteron3 = true;
+            }
+
 
 
 
@@ -69,7 +74,9 @@ public class Shootertest extends LinearOpMode {
             Shooteronly.Shooter1(shooteron1);
             Shooteronly.Shooter2(shooteron2);
             telemetry.addData("runtime", runtime);
-            telemetry.addData("Shooter current", shootercurrent);
+            telemetry.addData("Shooter current Left", Lshootercurrent);
+            telemetry.addData("Shooter current Right", Rshootercurrent);
+            telemetry.addData("Shooter current X", shootercurrent);
             telemetry.addData("S-current average", Saverage);
             telemetry.addData("delta S-current", Sdeltacurrent);
             telemetry.addData("balls", totalballs);
