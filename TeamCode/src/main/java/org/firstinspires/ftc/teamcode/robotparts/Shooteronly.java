@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.robotparts;
 
 import  com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
@@ -13,9 +14,21 @@ public class Shooteronly {
     private DcMotorEx shooterLeft;
     private DcMotorEx shooterRight;
 
+    private Servo curry;
+
     public void init(HardwareMap map) {
         shooterLeft = map.get(DcMotorEx.class, "ShooterLeft");
         shooterRight = map.get(DcMotorEx.class, "ShooterRight");
+        curry = map.get(Servo.class, "Curry");
+    }
+
+    public double ServoPos(){
+        double servopos = curry.getPosition();
+        return servopos;
+    }
+
+    public void SetServo(double servopos){
+        curry.setPosition(servopos);
     }
     public void Shooter3(boolean ShooterOn){
         if (ShooterOn) {
@@ -26,7 +39,6 @@ public class Shooteronly {
             shooterRight.setPower(0);
         }
     }
-
     public void Shooter1(boolean ShooterOn){
         if (ShooterOn) {
             shooterRight.setPower(1);
@@ -57,7 +69,7 @@ public class Shooteronly {
     public double ShooterCurrentAvg(){
         double Lcurrent =shooterLeft.getCurrent(CurrentUnit.MILLIAMPS);
         double Rcurrent =shooterRight.getCurrent(CurrentUnit.MILLIAMPS);
-        double shootercurrent = (Lcurrent + Rcurrent / 2);
+        double shootercurrent = (Lcurrent + Rcurrent) / 2;
         return shootercurrent;
     }
 

@@ -19,6 +19,15 @@ public class Shootertest extends LinearOpMode {
 
         waitForStart();
 
+        double Ssum = 0;
+        double Scount = 0;
+        double Saverage =0;
+        double runtimereset = getRuntime();
+        double totalballs = 100;
+        double servopos = 0;
+        boolean Balldetected = false;
+
+
         while (opModeIsActive()) {
 
             double runtime = getRuntime();
@@ -26,28 +35,30 @@ public class Shootertest extends LinearOpMode {
             boolean shooteron1 = false;
             boolean shooteron2 = false;
             boolean shooteron3 = false;
-            double totalballs = 100;
             double shooter1 = gamepad1.right_trigger;
             double shooter2 = gamepad1.left_trigger;
             boolean shooter3 = gamepad1.x;
 
-
-
-            double runtimereset = runtime;
-
             double Lshootercurrent = Shooteronly.ShooterCurrentLeft();
             double Rshootercurrent = Shooteronly.ShooterCurrentRight();
             double shootercurrent = Shooteronly.ShooterCurrentAvg();
-            double Ssum =+ shootercurrent;
-            double Scount =+ 1;
-            double Saverage = Ssum / Scount;
+            double servoposdetect = Shooteronly.ServoPos();
+
+            Ssum += shootercurrent;
+            Scount ++;
+            Saverage = Ssum / Scount;
             double Sdeltacurrent = Math.abs(Saverage - shootercurrent);
 
-            if (Sdeltacurrent > 100) {
-                totalballs =- 1;
+            if (Sdeltacurrent > 100 && !Balldetected) {
+                totalballs --;
+                Balldetected = true;
             }
 
-            if (Math.abs(runtimereset - runtime) > 30000) {
+            if (Sdeltacurrent < 50){
+                Balldetected = false;
+            }
+
+            if (Math.abs(runtimereset - runtime) > 30) {
                 Ssum = 0;
                 Scount = 0;
                 Saverage = 0;
@@ -66,19 +77,35 @@ public class Shootertest extends LinearOpMode {
             if (shooter3) {
                 shooteron3 = true;
             }
+            if (shooteron3) {
+                Shooteronly.Shooter3(true);
+            } else {
+                Shooteronly.Shooter1(shooteron1);
+                Shooteronly.Shooter2(shooteron2);
+            }
 
+            if (gamepad1.right_bumper){
+                if (servopos < 1){servopos += 0.01;}
+            }
 
+            if (gamepad1.left_bumper){
+                if (servopos >0){servopos -= 0.01;}
+            }
 
+            Shooteronly.SetServo(servopos);
 
-            Shooteronly.Shooter3(shooteron3);
-            Shooteronly.Shooter1(shooteron1);
-            Shooteronly.Shooter2(shooteron2);
             telemetry.addData("runtime", runtime);
+            telemetry.addLine();
+            telemetry.addData("servo position", servoposdetect);
+            telemetry.addData("Servo Target", servopos);
+            telemetry.addLine();
             telemetry.addData("Shooter current Left", Lshootercurrent);
             telemetry.addData("Shooter current Right", Rshootercurrent);
             telemetry.addData("Shooter current X", shootercurrent);
+            telemetry.addLine();
             telemetry.addData("S-current average", Saverage);
             telemetry.addData("delta S-current", Sdeltacurrent);
+            telemetry.addLine();
             telemetry.addData("balls", totalballs);
             telemetry.update();
 
